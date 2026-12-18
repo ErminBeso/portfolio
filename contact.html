@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Ermin Bešo</title>
+  <meta name="description" content="Contact Ermin Bešo, backend developer, with a short message.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">Ermin Bešo</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a class="active" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="two-columns">
+    <h1>Contact</h1>
+    <p class="lead">Questions, ideas and offers are welcome. Fill in the form and tell me what you have in mind.</p>
+
+    <section>
+      <h2>Send me a message</h2>
+      <p class="note">This site is a course project without a server, so the form does not deliver messages yet. When you send it, a thank-you page opens and your answers appear in its address.</p>
+
+      <form action="thanks.html" method="get">
+        <fieldset>
+          <legend>About you</legend>
+          <p>
+            <label for="name">Name (required)</label>
+            <input type="text" id="name" name="name" required>
+          </p>
+          <p>
+            <label for="email">E-mail (required)</label>
+            <input type="email" id="email" name="email" required>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your message</legend>
+          <p>
+            <label for="subject">Subject (required)</label>
+            <select id="subject" name="subject" required>
+              <option value="">-- Choose --</option>
+              <option value="job">A job offer</option>
+              <option value="project">A project or collaboration</option>
+              <option value="question">A question about my work</option>
+              <option value="other">Something else</option>
+            </select>
+          </p>
+          <p>
+            <label for="weeks">Project length in weeks</label>
+            <input type="number" id="weeks" name="weeks" min="1" max="52">
+          </p>
+          <p>
+            <label for="reply-by">Reply by</label>
+            <input type="date" id="reply-by" name="reply-by">
+          </p>
+          <p>
+            <label for="message">Message (required)</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </p>
+          <p class="check">
+            <input type="checkbox" id="consent" name="consent" value="yes" required>
+            <label for="consent">I agree that my data is used only to answer this message (required)</label>
+          </p>
+        </fieldset>
+
+        <p class="buttons">
+          <button type="submit">Send message</button>
+          <button type="reset" class="secondary">Clear form</button>
+        </p>
+      </form>
+    </section>
+
+    <section class="panel map">
+      <h2>Where I study</h2>
+      <p>The Faculty of Science and Mathematics (PMF), Zmaja od Bosne 33–35, Sarajevo.</p>
+      <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=18.3885%2C43.8508%2C18.4005%2C43.8578&amp;layer=mapnik&amp;marker=43.8543%2C18.3945" width="600" height="400" title="Map of the Faculty of Science and Mathematics (PMF) in Sarajevo" loading="lazy"></iframe>
+      <p><a href="https://www.openstreetmap.org/?mlat=43.8543&amp;mlon=18.3945#map=17/43.8543/18.3945">Open a larger map on OpenStreetMap</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Ermin Bešo · Portfolio: me today · <a href="projects.html#credits">Photo credits</a></p>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog | Ermin Bešo</title>
+  <meta name="description" content="Blog of Ermin Bešo: notes on what I learn and build as a backend developer.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">Ermin Bešo</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a class="active" href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Blog</h1>
+    <p class="lead">Notes on what I learn and build, written from the backend side of the web.</p>
+
+    <section class="panel contents">
+      <h2>In this blog</h2>
+      <ol>
+        <li><a href="#get-and-post">GET, POST and a form with nowhere to go</a></li>
+        <li><a href="#validation">Browser validation is not security</a></li>
+        <li><a href="#django-or-flask">Django or Flask: how I choose for a new service</a></li>
+      </ol>
+    </section>
+
+    <article class="post" id="get-and-post">
+      <h2>GET, POST and a form with nowhere to go</h2>
+      <p class="post-date"><time datetime="2026-11-20">20 November 2026</time></p>
+      <p>At work, a form is only half of the story. The other half is the code on the server that receives the data, checks it and saves it. While building this portfolio I had to make a contact form for a site that has no server of its own: a static host only sends files, so there is nothing on the other side to receive a message.</p>
+      <p>That decided the method. A static host answers a POST request with "405 Not Allowed", so the form would end on an error page. With GET, the browser simply puts the fields into the address of the next page, after the question mark. Here that page is a short thank-you page. Nothing is stored, but you can see exactly what would have been sent.</p>
+      <p>The rule I follow at work still holds: GET is for asking, POST is for changing something. A real contact form would use POST and a small backend, which sounds like a good next project.</p>
+      <p>It is a small example of something I see every day: the frontend decides how a request looks, but only the backend decides what happens to it.</p>
+    </article>
+
+    <article class="post" id="validation">
+      <h2>Browser validation is not security</h2>
+      <p class="post-date"><time datetime="2026-11-06">6 November 2026</time></p>
+      <p>HTML forms can check what people type before anything is sent. A required field cannot be left empty, an e-mail field wants an address with an @ in it, and number fields can have a minimum and a maximum. For the visitor this is great, because a mistake shows up at once instead of after a trip to the server.</p>
+      <p>As a backend developer I know the other side: everything that arrives at the server has to be checked again. Anyone can change the page in the browser's developer tools, or send a request without the page at all. In Django and Flask projects, the real validation always lives on the server.</p>
+      <p>In integration services this matters even more. The data comes from other systems, not from a form, so the server cannot assume anything about it and has to check every field it receives.</p>
+      <p>So I use both, for different reasons. The checks in the browser are a service to the person filling in the form. The checks on the server are the lock on the door.</p>
+    </article>
+
+    <article class="post" id="django-or-flask">
+      <h2>Django or Flask: how I choose for a new service</h2>
+      <p class="post-date"><time datetime="2026-10-23">23 October 2026</time></p>
+      <p>I write Python every day, and the question from people who are starting out is which framework to learn: Django or Flask. I use both, so my honest answer is that they solve different problems.</p>
+      <p>Django comes with almost everything already in the box: a way to work with the database, migrations, an admin panel, user accounts and forms. In Rental Manager, a Django REST Framework backend, that meant I could spend my time on the rules of the app, such as user roles and two-factor login, instead of on the plumbing.</p>
+      <p>Flask gives you very little on purpose: routes, requests and responses, and you add the rest yourself. That is exactly what a small service needs. Each of my EHR services is a Flask app with one clear job: talk to one outside system and pass the data on to our main backend app. There are no admin pages and no user accounts there, so a bigger framework would only get in the way.</p>
+      <p>So my rule of thumb is simple. If the app has its own users, its own data and many endpoints, I start with Django. If it is a small service that does one thing and talks to other systems, I start with Flask. Either way, what matters most looks the same: clear endpoints, and input that is checked on the server.</p>
+    </article>
+  </main>
+
+  <footer>
+    <p>© 2026 Ermin Bešo · Portfolio: me today · <a href="projects.html#credits">Photo credits</a></p>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

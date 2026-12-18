@@ -1,0 +1,5 @@
+Sticky header: on screens at least 700 px wide, the header with the menu stays at the top of the window while you scroll (every page).
+Featured badge: the first project card has a "Featured" label in its top right corner (projects.html).
+Blog contents: a list at the top of the blog with links that jump straight to each post (blog.html).
+Thank-you page: sending the contact form opens a thank-you page that explains where the answers went (contact.html, then thanks.html).
+Experience timeline: the home page shows my path so far as dated steps along a line (index.html, "My path so far").

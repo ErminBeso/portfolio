@@ -1,0 +1,778 @@
+/* =================================================================
+   style.css: the one stylesheet for every page of the portfolio
+
+   1. Box model
+   2. Colours
+   3. Base: text, headings, images
+   4. Page frame
+   5. Links and buttons
+   6. Header and footer
+   7. Navigation
+   8. Content blocks: section headings, hero, panels
+   9. Skills table
+   10. Projects gallery
+   11. Blog
+   12. Contact form
+   13. Map and photo credits
+   14. Own additions (listed in dodaci.txt)
+   15. Wider screens: the two breakpoints (mobile first)
+   ================================================================= */
+
+
+/* === 1. Box model ================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+
+/* === 2. Colours: palette "Stone & Ink" =========================== */
+
+:root {
+  /* page */
+  --color-bg: hsl(36, 16%, 86%);
+  --color-surface: hsl(36, 24%, 94%);
+  --color-text: hsl(222, 24%, 16%);
+  --color-text-muted: hsl(222, 10%, 34%);
+
+  /* header, footer and the dark hero panel */
+  --color-frame: hsl(222, 24%, 20%);
+  --color-frame-end: hsl(196, 42%, 24%);
+  --color-frame-text: hsl(36, 26%, 92%);
+  --color-frame-accent: hsl(172, 52%, 62%);
+  --color-frame-focus: hsl(40, 95%, 62%);
+
+  /* accent: links, buttons, tags */
+  --color-accent: hsl(176, 66%, 24%);
+  --color-accent-hover: hsl(176, 66%, 18%);
+  --color-accent-soft: hsl(176, 36%, 87%);
+  --color-on-accent: hsl(36, 30%, 97%);
+
+  /* lines, shadows and focus */
+  --color-border: hsl(36, 10%, 72%);
+  --color-field-border: hsl(222, 10%, 46%);
+  --color-shadow: hsla(222, 30%, 16%, 0.14);
+  --color-focus: hsl(22, 90%, 40%);
+}
+
+
+/* === 3. Base: text, headings, images ============================= */
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* === 4. Page frame =============================================== */
+
+/* Three rows: header and footer are as tall as their content,
+   main takes the rest, so the footer stays at the bottom. */
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+/* 90% of the window, never wider than 1100px, centred */
+main {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+
+/* === 5. Links and buttons ======================================== */
+
+a {
+  color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+  text-decoration: none;
+}
+
+a:focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* A link that looks like a button (V5: a "button" made from a link).
+   Used on the dark hero panel, so its colours are the dark-bar ones. */
+.button {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  color: var(--color-frame);
+  background: var(--color-frame-accent);
+  border: 2px solid var(--color-frame-accent);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  color: var(--color-frame);
+  background: var(--color-frame-text);
+  border-color: var(--color-frame-text);
+}
+
+/* The second button: only an outline until you hover it */
+.button.button-ghost {
+  color: var(--color-frame-text);
+  background: none;
+  border-color: var(--color-frame-text);
+}
+
+.button.button-ghost:hover {
+  color: var(--color-frame);
+  background: var(--color-frame-text);
+}
+
+
+/* === 6. Header and footer ======================================== */
+
+/* Both bars: one flex row that wraps on narrow screens.
+   Side padding = the space main leaves on each side (5%, or more
+   once main stops growing at 1100px), so the content lines up. */
+header,
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding: 0 max(5%, (100% - 1100px) / 2);
+  background: var(--color-frame);
+  color: var(--color-frame-text);
+}
+
+header {
+  box-shadow: 0 2px 12px var(--color-shadow);
+}
+
+footer {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* The site name: a link to the home page, not a heading */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  color: var(--color-frame-text);
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* The initials in a small rounded square, drawn by CSS (decoration) */
+.logo::before {
+  content: "EB";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--color-frame);
+  background: var(--color-frame-accent);
+  border-radius: 10px;
+  font-size: 0.875rem;
+}
+
+footer a {
+  color: var(--color-frame-accent);
+}
+
+/* Links on the dark bars get their own hover and focus colours */
+header a:hover,
+footer a:hover {
+  color: var(--color-frame-text);
+  text-decoration: underline;
+}
+
+/* Inside the link (negative offset): the header touches the top
+   of the window, so a ring drawn outside would be cut off there. */
+header a:focus,
+footer a:focus {
+  outline-color: var(--color-frame-focus);
+  outline-offset: -3px;
+}
+
+
+/* === 7. Navigation =============================================== */
+
+/* The menu and the footer links are lists shown as one row */
+nav ul,
+footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Every link is a block at least 44px tall, easy to tap */
+nav a,
+footer li a {
+  display: block;
+  min-height: 44px;
+  padding: 0.625rem 0.5rem;
+}
+
+/* The bottom line has the header's own colour, so it is invisible */
+nav a {
+  color: var(--color-frame-text);
+  text-decoration: none;
+  border-bottom: 3px solid var(--color-frame);
+}
+
+/* The current page: accent colour and a visible bottom line */
+nav a.active {
+  color: var(--color-frame-accent);
+  border-bottom-color: var(--color-frame-accent);
+}
+
+
+/* === 8. Content blocks: section headings, hero, panels =========== */
+
+/* Lines of about 70 characters are the easiest to read */
+main p {
+  max-width: 42rem;
+}
+
+main section {
+  margin-top: 2.5rem;
+}
+
+/* A short accent line under every section heading */
+main section > h2::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-top: 0.5rem;
+  background: var(--color-accent);
+  border-radius: 3px;
+}
+
+/* The bigger, softer paragraph under a page heading */
+.lead {
+  color: var(--color-text-muted);
+  font-size: 1.125rem;
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+/* The dark welcome panel at the top of the home page */
+.hero {
+  margin-top: 0;
+  padding: 2rem 1.5rem;
+  color: var(--color-frame-text);
+  background: linear-gradient(135deg, var(--color-frame), var(--color-frame-end));
+  border-radius: 16px;
+  box-shadow: 0 12px 32px var(--color-shadow);
+}
+
+.hero h1 {
+  margin: 0.5rem 0 1rem;
+  font-size: 2.25rem;
+}
+
+.hero .lead {
+  color: var(--color-frame-text);
+}
+
+/* The small line above the hero heading */
+.kicker {
+  margin: 0;
+  color: var(--color-frame-accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+}
+
+/* On the dark panel the orange focus ring is not visible enough */
+.hero a:focus {
+  outline-color: var(--color-frame-focus);
+}
+
+/* A raised box for one block of content (skills, map, blog list).
+   If something inside is too wide for a phone, it scrolls inside
+   the box and the page itself does not move sideways. */
+.panel {
+  padding: 1rem 1rem 1.25rem;
+  overflow-x: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px var(--color-shadow);
+}
+
+.panel > h2 {
+  margin-top: 0.5rem;
+}
+
+
+/* === 9. Skills table ============================================= */
+
+table {
+  width: 100%;
+  max-width: 42rem;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  font-size: 0.875rem;
+}
+
+caption {
+  padding-bottom: 0.5rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+/* Small side padding: three columns must fit a 320px phone */
+th,
+td {
+  padding: 0.5rem 0.4rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+thead th {
+  color: var(--color-frame-text);
+  background: var(--color-frame);
+}
+
+/* Every other row a little darker, chosen by order (no extra class) */
+tbody tr:nth-child(odd) {
+  background: var(--color-bg);
+}
+
+
+/* === 10. Projects gallery ======================================== */
+
+/* As many columns as fit, each at least 280px wide: no media query */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px var(--color-shadow);
+}
+
+/* Every photo gets the same 3:2 shape; the rest is cropped, not stretched */
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.card h2 {
+  margin: 1rem 1.25rem 0.5rem;
+  font-size: 1.25rem;
+}
+
+.card p {
+  margin: 0 1.25rem 1rem;
+}
+
+/* The technologies as small rounded tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 1.25rem 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.15rem 0.65rem;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* Only an element that has both classes, card and featured */
+.card.featured {
+  border: 2px solid var(--color-accent);
+}
+
+
+/* === 11. Blog ==================================================== */
+
+/* Every post is a raised card */
+.post {
+  max-width: 48rem;
+  padding: 1rem 1.25rem 0.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px var(--color-shadow);
+}
+
+/* Space above every post that comes right after another post */
+.post + .post {
+  margin-top: 1.5rem;
+}
+
+.post h2 {
+  margin: 0.5rem 0 0.25rem;
+}
+
+.post-date {
+  margin-top: 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+
+/* === 12. Contact form ============================================ */
+
+form {
+  max-width: 40rem;
+}
+
+fieldset {
+  margin: 0 0 1.5rem;
+  padding: 0.5rem 1.25rem 0.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px var(--color-shadow);
+}
+
+legend {
+  padding: 0 0.5rem;
+  font-weight: 700;
+}
+
+/* One label and its field per paragraph, stacked */
+fieldset p {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0 0 1rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+/* Form controls do not inherit the font on their own */
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-field-border);
+  border-radius: 10px;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--color-text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* The checkbox sits next to its label, not above it */
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
+}
+
+.check label {
+  font-weight: 400;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+button {
+  min-height: 44px;
+  padding: 0.5rem 1.5rem;
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+button:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+button:focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* The reset button: outlined instead of filled */
+button.secondary {
+  color: var(--color-accent);
+  background: var(--color-surface);
+}
+
+button.secondary:hover {
+  color: var(--color-accent-hover);
+  background: var(--color-bg);
+}
+
+
+/* === 13. Map and photo credits =================================== */
+
+.map iframe {
+  display: block;
+  width: 100%;
+  height: 22rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.credits {
+  padding-left: 1.25rem;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+
+/* === 14. Own additions (listed in dodaci.txt) ==================== */
+
+/* Addition 1, the sticky header, is in breakpoint 1 below:
+   it only sticks on screens at least 700px wide. */
+
+/* Addition 2: a "Featured" badge in the corner of a card.
+   The card is the reference point (relative), the badge is placed
+   from its top right corner (absolute). */
+.card.featured {
+  position: relative;
+}
+
+.card .badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* Addition 3: the list of posts at the top of the blog
+   (the box itself is a .panel) */
+.contents {
+  max-width: 48rem;
+  margin-bottom: 1.5rem;
+}
+
+.contents ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.contents li + li {
+  margin-top: 0.25rem;
+}
+
+/* Addition 5: the timeline on the home page.
+   The list's left border is the line; ::before draws a dot per step. */
+.timeline {
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  list-style: none;
+  border-left: 0.25rem solid var(--color-border);
+}
+
+.timeline li {
+  position: relative;
+  padding-bottom: 1.25rem;
+}
+
+/* 2.125rem to the left = 1.5rem padding + half of the 0.25rem line
+   + half of the 1rem dot, so the dot sits centred on the line */
+.timeline li::before {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  left: -2.125rem;
+  width: 1rem;
+  height: 1rem;
+  background: var(--color-accent);
+  border: 3px solid var(--color-bg);
+  border-radius: 50%;
+}
+
+.timeline h3 {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 1rem;
+}
+
+.timeline p {
+  margin: 0.25rem 0 0;
+}
+
+/* Addition 4, the thank-you page, needs no CSS of its own. */
+
+
+/* === 15. Wider screens: the two breakpoints (mobile first) ======= */
+
+/* Everything above is written for the narrowest phone.
+   These two queries only add what wider screens have room for. */
+
+/* Breakpoint 1, from 700px: headings and boxes grow, and the
+   header sticks to the top (addition 1). Not on phones, where a
+   two-row header would cover too much of a small screen. */
+@media (min-width: 700px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  main {
+    padding-top: 3rem;
+  }
+
+  .hero {
+    padding: 3rem;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .panel {
+    padding: 1.5rem;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  /* A link that jumps to a post or section stops below the
+     sticky header instead of hiding the heading under it */
+  main section,
+  .post {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+/* Breakpoint 2, from 1000px: home and contact get two columns
+   (about | skills, form | map) instead of one narrow column */
+@media (min-width: 1000px) {
+  /* align-content: start keeps the rows at the top. main is stretched
+     to fill the page (the footer rule), and the rows would stretch too. */
+  .two-columns {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 0 3rem;
+    align-items: start;
+    align-content: start;
+  }
+
+  /* The hero, the heading and the intro paragraph span both columns */
+  .two-columns > .hero,
+  .two-columns > h1,
+  .two-columns > p {
+    grid-column: 1 / -1;
+  }
+
+  /* The panel on the right (skills, map) is two rows tall, so the next
+     section (the timeline) moves up under "About me" (V5: span 2) */
+  .two-columns > .panel {
+    grid-row: span 2;
+  }
+}
